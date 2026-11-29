@@ -234,7 +234,7 @@ public class LimbGrabber : MelonMod
                 NeckOffset = RootGrabbedVia.position - grabber.transform.position;
                 RootOffset = PlayerLocal.position - grabber.transform.position;
                 RootParent = grabber.transform;
-                BetterBetterCharacterController.Instance.SetImmobilized(true);
+                BetterBetterCharacterController.Instance.ImmobilizeLock.SetLock("LimbGrabber", true);
                 RootGrabbed = true;
                 IsAirborn = true;
                 WasRagdolled = false;
@@ -275,7 +275,7 @@ public class LimbGrabber : MelonMod
         {
             if (grabber.transform != RootParent) return;
             if (Debug.Value) MelonLogger.Msg("limb " + Neck.name + " was released by " + grabber.transform.name);
-            BetterBetterCharacterController.Instance.SetImmobilized(false);
+            BetterBetterCharacterController.Instance.ImmobilizeLock.SetLock("LimbGrabber", false);
             Vector3 Velocity = Vector3.zero;
             if (PreserveMomentum.Value)
             {
