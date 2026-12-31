@@ -26,7 +26,7 @@ public class LimbGrabber : MelonMod
     public static readonly MelonPreferences_Entry<bool> PreserveMomentum = Category.CreateEntry<bool>("PreserveMomentum", true, "Preserve Momentum", "Keep your velocity when thrown by the root");
     public static readonly MelonPreferences_Entry<bool> Friend = Category.CreateEntry<bool>("FriendsOnly", true, "Friends Only", "Only allow friends to grab you");
     public static readonly MelonPreferences_Entry<bool> RagdollRelease = Category.CreateEntry<bool>("RagdollOnRelease", true, "Ragdoll", "Ragdoll when your root bone is released");
-    public static readonly MelonPreferences_Entry<bool> StayGrounded = Category.CreateEntry<bool>("StayGrounded", true, "Stay Grounded", "Stay in a grounded state while your root bone is being grabbed");
+    //public static readonly MelonPreferences_Entry<bool> StayGrounded = Category.CreateEntry<bool>("StayGrounded", true, "Stay Grounded", "Stay in a grounded state while your root bone is being grabbed");
     public static readonly MelonPreferences_Entry<bool> LockNeck = Category.CreateEntry<bool>("LockNeck", true, "Lock Neck", "Lock the relative position of the neck bone while grabbed by the root, disable this if not being able to translate your head makes you want to fall over.");
     public static readonly MelonPreferences_Entry<bool> Debug = Category.CreateEntry<bool>("Debug", false, "Debug", "Enable additional logging");
     public static readonly MelonPreferences_Entry<float> VelocityMultiplier = Category.CreateEntry<float>("VelocityMultiplier", 1f, "Velocity Multiplier", "Multiply your velocity when thrown");

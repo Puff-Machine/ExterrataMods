@@ -140,6 +140,7 @@ public class Patches
         }
     }
 
+    /* We get this for free now if the controller is immobilised?
     [HarmonyPostfix]
     [HarmonyPatch(typeof(ECM2.Character), "IsGrounded")]
     public static void ForceGrounded(ref bool __result)
@@ -147,4 +148,5 @@ public class Patches
         if (LimbGrabber.RootGrabbed && LimbGrabber.StayGrounded.Value)
             __result = true;
     }
+    */
 }
