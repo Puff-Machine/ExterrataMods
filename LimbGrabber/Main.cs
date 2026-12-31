@@ -6,7 +6,7 @@ using HarmonyLib;
 using RootMotion.FinalIK;
 using ABI_RC.Systems.IK.SubSystems;
 using ABI_RC.Systems.Movement;
-using ABI_RC.Core.Util.AssetFiltering;
+using ABI_RC.Core.Util.ContentFiltering;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine.SceneManagement;
@@ -87,8 +87,6 @@ public class LimbGrabber : MelonMod
             MelonLogger.Error(e);
         }
 
-        InitWhitelist();
-
         WhitelistComponent(typeof(GrabberComponent));
     }
 
@@ -97,18 +95,9 @@ public class LimbGrabber : MelonMod
         HandleSceneInitialized(scene.buildIndex, scene.name);
     }
 
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void InitWhitelist()
-    {
-        // Before whitelisting any components call the public getters once to ensure they are initialised
-        _ = SharedFilter.SpawnableWhitelist;
-        _ = SharedFilter.AvatarWhitelist;
-    }
-
     public static void WhitelistComponent(Type type)
     {
-        SharedFilter.SpawnableWhitelist.Add(type);
-        SharedFilter.AvatarWhitelist.Add(type);
+        ContentProfiles.Allow(type, AllowedIn.AllContent);
     }
 
     private static void HandleSceneInitialized(int buildIndex, string sceneName)
